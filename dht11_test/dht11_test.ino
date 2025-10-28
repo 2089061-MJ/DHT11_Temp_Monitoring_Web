@@ -34,12 +34,10 @@ void loop() {
     delay(5000);
     return;
   }
-
   Serial.print("온도: ");
   Serial.println(temp);
 
   sendTemperature(temp);
-
   delay(10000); // 10초 간격 전송
 }
 

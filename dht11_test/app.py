@@ -33,7 +33,7 @@ def receive_data():
     print(f" 온도 데이터 수신: {temp}°C")
     return jsonify({"status": "ok"})
 
-@app.route('/api/data')
+@app.route('/data')
 def get_data():
     cursor.execute("SELECT temp, created FROM temperature_data ORDER BY id DESC LIMIT 30")
     rows = cursor.fetchall()
