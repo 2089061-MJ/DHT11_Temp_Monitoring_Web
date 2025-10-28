@@ -8,7 +8,6 @@ DHT dht(DHTPIN, DHTTYPE);
 #define DEBUG true
 SoftwareSerial esp8266(2, 3); 
 
-
 const String SERVER_IP = "192.168.0.14"; 
 const int SERVER_PORT = 5000;
 const String SERVER_PATH = "/data";
@@ -20,14 +19,12 @@ void setup() {
   dht.begin();
   delay(2000);
 
-  // ESP 초기화
   sendData("AT+RST\r\n", 2000, DEBUG);
   sendData("AT+CWMODE=1\r\n", 1000, DEBUG); // Station 모드
   sendData("AT+CWJAP=\"202호 강의실 2.4\",\"4719222202\"\r\n", 5000, DEBUG); // WiFi 연결
-  sendData("AT+CIPMUX=0\r\n", 1000, DEBUG); // 다중 연결 허용
+  sendData("AT+CIPMUX=0\r\n", 1000, DEBUG); // 단일 모드
   sendData("AT+CWJAP?\r\n", 2000, true);
   sendData("AT+CIFSR\r\n", 2000, true);
-
 }
 
 
@@ -78,7 +75,6 @@ String sendData(String command, const int timeout, boolean debug) {
       response += c;
     }
   }
-
   if (debug) {
     Serial.print(response);
   }
