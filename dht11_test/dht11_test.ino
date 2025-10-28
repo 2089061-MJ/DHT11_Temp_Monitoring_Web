@@ -27,7 +27,6 @@ void setup() {
   sendData("AT+CIFSR\r\n", 2000, true);
 }
 
-
 void loop() {
   float temp = dht.readTemperature();
   if (isnan(temp)) {
