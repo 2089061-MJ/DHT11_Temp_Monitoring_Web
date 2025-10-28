@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>온도 모니터링</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2> 실시간 온도 데이터</h2>
+  <canvas id="tempChart" width="600" height="300"></canvas>
+
+  <script>
+    const ctx = document.getElementById('tempChart');
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [{
+          label: '온도(°C)',
+          data: [],
+          borderColor: 'red',
+          fill: false
+        }]
+      }
+    });
+
+    async function updateChart() {
+      const res = await fetch('/api/data');
+      const data = await res.json();
+      chart.data.labels = data.map(d => d.created).reverse();
+      chart.data.datasets[0].data = data.map(d => d.temp).reverse();
+      chart.update();
+    }
+
+    setInterval(updateChart, 3000);
+    updateChart();
+  </script>
+</body>
+</html>
